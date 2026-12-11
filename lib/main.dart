@@ -17,7 +17,9 @@ class MyApp extends StatelessWidget {
   Widget build(BuildContext context) {
     return MaterialApp(
       debugShowCheckedModeBanner: false,
-      title: "Unsplash Api",
+
+      // Apis Practice Project
+      title: "Apis Practice Project",
       home: PhotosView(),
     );
   }
