@@ -1,20 +1,34 @@
 import 'package:flutter/cupertino.dart';
 import 'package:flutter_application_apis/GetX/controller/counter_controller.dart';
 import 'package:flutter_application_apis/GetX/view/counter_view.dart';
+import 'package:flutter_application_apis/provider/provider/post_provider.dart';
+import 'package:flutter_application_apis/provider/view/posts_page.dart';
 import 'package:flutter_application_apis/views/photos_view.dart';
 import 'package:get/get_instance/get_instance.dart';
 import 'package:get/get_navigation/src/root/get_material_app.dart';
 import 'package:get/utils.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:provider/provider.dart';
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
 
   //
 
-  Get.put(CounterController());
+  // Get.put(CounterController());
 
-  runApp(MyApp());
+  // runApp(MyApp());
+
+  runApp(
+    MultiProvider(
+      providers: [
+        ChangeNotifierProvider(
+          create: (context) => PostProvider(),
+        ),
+      ],
+      child: MyApp(),
+    ),
+  );
 }
 
 class MyApp extends StatelessWidget {
@@ -22,12 +36,13 @@ class MyApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return GetMaterialApp(
-      debugShowCheckedModeBanner: false,
+    // return GetMaterialApp(
+    //   debugShowCheckedModeBanner: false,
 
-      // Apis Practice Project
-      title: "Apis Practice Project",
-      home: CounterView(),
-    );
+    //   // Apis Practice Project
+    //   title: "Apis Practice Project",
+    //   home: CounterView(),
+    // );
+    return MaterialApp(debugShowCheckedModeBanner: false, home: PostsPage());
   }
 }
