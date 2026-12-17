@@ -9,7 +9,7 @@ class PostsPage extends StatelessWidget {
   Widget build(BuildContext context) {
     PostsService postsService = PostsService();
     return Scaffold(
-      appBar: AppBar(title: Text("APis All Methods")),
+      // appBar: AppBar(title: Text("APis All Methods")),
       body: FutureBuilder(
         future: postsService.getPosts(),
         builder: (context, snapshot) {

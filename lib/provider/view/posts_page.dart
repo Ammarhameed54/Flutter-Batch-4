@@ -1,4 +1,4 @@
-import 'package:flutter/cupertino.dart';
+import 'package:cupertino_ui/cupertino_ui.dart';
 import 'package:flutter_application_apis/provider/provider/post_provider.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
@@ -23,10 +23,10 @@ class _PostsPageState extends State<PostsPage> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(
-        title: Text("Apis with Provider"),
-        backgroundColor: Colors.red,
-      ),
+      // appBar: AppBar(
+      //   title: Text("Apis with Provider"),
+      //   backgroundColor: Colors.red,
+      // ),
 
       body: Consumer<PostProvider>(
         builder: (context, provider, child) {

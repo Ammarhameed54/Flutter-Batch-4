@@ -1,6 +1,8 @@
-import 'package:flutter/cupertino.dart';
+import 'package:cupertino_ui/cupertino_ui.dart';
 import 'package:flutter_application_apis/GetX/controller/counter_controller.dart';
+import 'package:flutter_application_apis/GetX/controller/posts_controller.dart';
 import 'package:flutter_application_apis/GetX/view/counter_view.dart';
+import 'package:flutter_application_apis/GetX/view/posts_view.dart';
 import 'package:flutter_application_apis/provider/provider/post_provider.dart';
 import 'package:flutter_application_apis/provider/view/posts_page.dart';
 import 'package:flutter_application_apis/views/photos_view.dart';
@@ -16,19 +18,20 @@ void main() async {
   //
 
   // Get.put(CounterController());
+  Get.put(PostsController());
 
-  // runApp(MyApp());
+  runApp(MyApp());
 
-  runApp(
-    MultiProvider(
-      providers: [
-        ChangeNotifierProvider(
-          create: (context) => PostProvider(),
-        ),
-      ],
-      child: MyApp(),
-    ),
-  );
+  // runApp(
+  //   MultiProvider(
+  //     providers: [
+  //       ChangeNotifierProvider(
+  //         create: (context) => PostProvider(),
+  //       ),
+  //     ],
+  //     child: MyApp(),
+  //   ),
+  // );
 }
 
 class MyApp extends StatelessWidget {
@@ -43,6 +46,6 @@ class MyApp extends StatelessWidget {
     //   title: "Apis Practice Project",
     //   home: CounterView(),
     // );
-    return MaterialApp(debugShowCheckedModeBanner: false, home: PostsPage());
+    return GetMaterialApp(debugShowCheckedModeBanner: false, home: PostsView());
   }
 }
