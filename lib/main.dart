@@ -5,7 +5,9 @@ import 'package:flutter_application_apis/GetX/view/counter_view.dart';
 import 'package:flutter_application_apis/GetX/view/posts_view.dart';
 import 'package:flutter_application_apis/provider/provider/post_provider.dart';
 import 'package:flutter_application_apis/provider/view/posts_page.dart';
+import 'package:flutter_application_apis/riverpod/view/counter_view.dart';
 import 'package:flutter_application_apis/views/photos_view.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:get/get_instance/get_instance.dart';
 import 'package:get/get_navigation/src/root/get_material_app.dart';
 import 'package:get/utils.dart';
@@ -18,9 +20,9 @@ void main() async {
   //
 
   // Get.put(CounterController());
-  Get.put(PostsController());
+  // Get.put(PostsController());
 
-  runApp(MyApp());
+  runApp(ProviderScope(child: MyApp()));
 
   // runApp(
   //   MultiProvider(
@@ -46,6 +48,11 @@ class MyApp extends StatelessWidget {
     //   title: "Apis Practice Project",
     //   home: CounterView(),
     // );
-    return GetMaterialApp(debugShowCheckedModeBanner: false, home: PostsView());
+    // return GetMaterialApp(debugShowCheckedModeBanner: false, home: PostsView());
+
+    return MaterialApp(
+      debugShowCheckedModeBanner: false,
+      home: CounterViewRiverpod(),
+    );
   }
 }
