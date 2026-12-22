@@ -6,6 +6,7 @@ import 'package:flutter_application_apis/GetX/view/posts_view.dart';
 import 'package:flutter_application_apis/provider/provider/post_provider.dart';
 import 'package:flutter_application_apis/provider/view/posts_page.dart';
 import 'package:flutter_application_apis/riverpod/view/counter_view.dart';
+import 'package:flutter_application_apis/riverpod/view/rivepod_posts_view.dart';
 import 'package:flutter_application_apis/views/photos_view.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:get/get_instance/get_instance.dart';
@@ -52,7 +53,7 @@ class MyApp extends StatelessWidget {
 
     return MaterialApp(
       debugShowCheckedModeBanner: false,
-      home: CounterViewRiverpod(),
+      home: RiverpodPostView(),
     );
   }
 }
