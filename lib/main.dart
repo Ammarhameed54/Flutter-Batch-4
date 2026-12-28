@@ -3,7 +3,9 @@ import 'package:flutter_application_apis/GetX/controller/counter_controller.dart
 import 'package:flutter_application_apis/GetX/controller/posts_controller.dart';
 import 'package:flutter_application_apis/GetX/view/counter_view.dart';
 import 'package:flutter_application_apis/GetX/view/posts_view.dart';
+import 'package:flutter_application_apis/posts_streams_screen.dart';
 import 'package:flutter_application_apis/provider/provider/post_provider.dart';
+import 'package:flutter_application_apis/provider/provider/posts_stream_provider.dart';
 import 'package:flutter_application_apis/provider/view/posts_page.dart';
 import 'package:flutter_application_apis/riverpod/view/counter_view.dart';
 import 'package:flutter_application_apis/riverpod/view/rivepod_posts_view.dart';
@@ -25,16 +27,17 @@ void main() async {
 
   runApp(ProviderScope(child: MyApp()));
 
-  // runApp(
-  //   MultiProvider(
-  //     providers: [
-  //       ChangeNotifierProvider(
-  //         create: (context) => PostProvider(),
-  //       ),
-  //     ],
-  //     child: MyApp(),
-  //   ),
-  // );
+  runApp(
+    MultiProvider(
+      providers: [
+        // ChangeNotifierProvider(
+        //   create: (context) => PostProvider(),
+        // ),
+        ChangeNotifierProvider(create: (context) =>PostsStreamProvider() ,)
+      ],
+      child: MyApp(),
+    ),
+  );
 }
 
 class MyApp extends StatelessWidget {
@@ -53,7 +56,7 @@ class MyApp extends StatelessWidget {
 
     return MaterialApp(
       debugShowCheckedModeBanner: false,
-      home: RiverpodPostView(),
+      home: PostsStreamsScreen(),
     );
   }
 }
