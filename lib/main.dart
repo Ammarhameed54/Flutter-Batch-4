@@ -8,6 +8,7 @@ import 'package:flutter_application_apis/provider/provider/post_provider.dart';
 import 'package:flutter_application_apis/provider/provider/posts_stream_provider.dart';
 import 'package:flutter_application_apis/provider/view/posts_page.dart';
 import 'package:flutter_application_apis/riverpod/view/counter_view.dart';
+import 'package:flutter_application_apis/riverpod/view/post_stream_with_stream_notifier.dart';
 import 'package:flutter_application_apis/riverpod/view/posts_stream_page.dart';
 import 'package:flutter_application_apis/riverpod/view/rivepod_posts_view.dart';
 import 'package:flutter_application_apis/views/photos_view.dart';
@@ -57,7 +58,7 @@ class MyApp extends StatelessWidget {
 
     return MaterialApp(
       debugShowCheckedModeBanner: false,
-      home: PostsStreamPage(),
+      home: PostStreamWithStreamNotifier(),
     );
   }
 }
