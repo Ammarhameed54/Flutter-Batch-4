@@ -3,6 +3,7 @@ import 'package:flutter_application_apis/GetX/controller/counter_controller.dart
 import 'package:flutter_application_apis/GetX/controller/posts_controller.dart';
 import 'package:flutter_application_apis/GetX/view/counter_view.dart';
 import 'package:flutter_application_apis/GetX/view/posts_view.dart';
+import 'package:flutter_application_apis/counter/counter_provider.dart';
 import 'package:flutter_application_apis/posts_streams_screen.dart';
 import 'package:flutter_application_apis/provider/provider/post_provider.dart';
 import 'package:flutter_application_apis/provider/provider/posts_stream_provider.dart';
@@ -58,7 +59,7 @@ class MyApp extends StatelessWidget {
 
     return MaterialApp(
       debugShowCheckedModeBanner: false,
-      home: PostStreamWithStreamNotifier(),
+      home: CounterBlocProvider(),
     );
   }
 }
